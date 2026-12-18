@@ -141,24 +141,18 @@
 
   <script>
     function handleDownload() {
-      const btn = document.getElementById('downloadBtn');
-      const toast = document.getElementById('toast');
+  const link = document.createElement('a');
 
-      // Show download feedback message
-      toast.classList.remove('hidden');
-      btn.disabled = true;
-      btn.classList.add('opacity-80', 'cursor-not-allowed');
-      btn.querySelector('span').textContent = 'DOWNLOADING...';
+  link.href = './sridevimatka.apk';
+  link.download = 'sridevimatka.apk';
 
-      // Replace '#' with your actual APK download link below:
-      const apkUrl = '#';
-      if (apkUrl !== '#') {
-        const link = document.createElement('a');
-        link.href = apkUrl;
-        link.download = 'Shridevi.apk';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  const toast = document.getElementById('toast');
+  toast.classList.remove('hidden');
+  toast.textContent = 'Your APK download has been started.';
       }
 
       // Reset button state after 3 seconds
