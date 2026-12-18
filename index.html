@@ -141,27 +141,16 @@
 
   <script>
     function handleDownload() {
-  const link = document.createElement('a');
+      const link = document.createElement('a');
+      link.href = './sridevimatka.apk';
+      link.download = 'sridevimatka.apk';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
-  link.href = './sridevimatka.apk';
-  link.download = 'sridevimatka.apk';
-
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-
-  const toast = document.getElementById('toast');
-  toast.classList.remove('hidden');
-  toast.textContent = 'Your APK download has been started.';
-      }
-
-      // Reset button state after 3 seconds
-      setTimeout(() => {
-        btn.disabled = false;
-        btn.classList.remove('opacity-80', 'cursor-not-allowed');
-        btn.querySelector('span').textContent = 'DOWNLOAD APP';
-        toast.textContent = 'Download complete! Please check your Downloads folder.';
-      }, 3000);
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      toast.textContent = 'Your APK download has been started.';
     }
   </script>
 </body>
